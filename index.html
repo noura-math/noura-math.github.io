@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#2b2a5e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="لعبة الرياضيات">
+<meta name="description" content="لعبة لتبسيط الرياضيات وزيادة التركيز">
+<meta property="og:type" content="website">
+<meta property="og:title" content="لعبة الرياضيات">
+<meta property="og:description" content="اكسر الزجاج، واختر الجواب الصحيح لتفتح البوابة">
+<meta property="og:url" content="https://noura-math.github.io/">
+<meta property="og:image" content="https://noura-math.github.io/icon-512.png">
+<meta name="twitter:card" content="summary">
+<title>لعبة الرياضيات</title>
+<style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{color:#fff;-webkit-user-select:none;user-select:none;touch-action:none;overscroll-behavior:none;background:#17163a;height:100%;margin:0;font-family:Noto Kufi Arabic,Noto Sans Arabic,Segoe UI,Tahoma,system-ui,-apple-system,BlinkMacSystemFont,Roboto,Noto Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif;overflow:hidden}#app{transform-origin:0 0;width:100%;height:100%;position:fixed;top:0;left:0;overflow:hidden}#c{touch-action:none;width:100%;height:100%;display:block;position:fixed;top:0;bottom:0;left:0;right:0}.hide{display:none!important}button{cursor:pointer;font-family:inherit}#vig{pointer-events:none;opacity:0;position:fixed;top:0;bottom:0;left:0;right:0}#vig.red{background:radial-gradient(#ff283c00 45%,#ff283cbf 100%)}#vig.green{background:radial-gradient(#3cff9600 50%,#3cff9699 100%)}#fade{z-index:20;opacity:0;pointer-events:none;background:#fff1de;transition:opacity .5s;position:fixed;top:0;bottom:0;left:0;right:0}#fade.on{opacity:1}#hud{pointer-events:none;direction:ltr;position:fixed;top:0;bottom:0;left:0;right:0}#count{top:calc(10px + env(safe-area-inset-top));font-variant-numeric:tabular-nums;text-shadow:0 1px 6px #28143c8c;justify-content:center;align-items:center;gap:8px;width:104px;height:44px;margin-left:-52px;font:700 26px/1 Segoe UI,system-ui,-apple-system,BlinkMacSystemFont,Roboto,Noto Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif;display:flex;position:absolute;left:50%}#count.low #num{color:#ffd9d2}.ring{flex:none;width:34px;height:34px;position:relative}.ring svg{position:absolute;top:0;bottom:0;left:0;right:0;transform:rotate(-90deg)}.ring circle{fill:none;stroke-width:3px}.ring .bg{stroke:#ffffff47}#streak{stroke:#fff;stroke-linecap:round;stroke-dasharray:94.25;stroke-dashoffset:94.25px;transition:stroke-dashoffset .25s}.ring i{background:radial-gradient(circle at 35% 30%,#fff,#b9c2d0 45%,#5c6577 100%);border-radius:50%;width:16px;height:16px;position:absolute;top:9px;left:9px}#multi{color:#ffe6a8;white-space:nowrap;margin-left:4px;font:700 15px/1 Segoe UI,system-ui,-apple-system,BlinkMacSystemFont,Roboto,Noto Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif;position:absolute;top:12px;left:100%}#room{top:calc(16px + env(safe-area-inset-top));white-space:nowrap;direction:rtl;background:#1e183c6b;border-radius:99px;padding:5px 12px;font-size:14px;font-weight:700;position:absolute;left:14px}#pauseBtn{top:calc(12px + env(safe-area-inset-top));right:calc(12px + env(safe-area-inset-right));color:#fff;pointer-events:auto;letter-spacing:2px;background:#fff3;border:0;border-radius:50%;place-items:center;width:42px;height:42px;font-size:15px;display:grid;position:absolute}#big{text-align:center;pointer-events:none;opacity:0;color:#fff;text-shadow:0 4px 30px #3c143c59;font:800 min(26vh,26vw)/1 Segoe UI,system-ui,-apple-system,BlinkMacSystemFont,Roboto,Noto Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif;position:fixed;top:26%;left:0;right:0}#bubbles{pointer-events:none;position:fixed;top:0;bottom:0;left:0;right:0}.bubble{opacity:0;color:#fff;direction:ltr;background:radial-gradient(circle at 35% 30%,#ffecaaf2,#ffb03ccc);border-radius:50%;place-items:center;width:64px;height:64px;font:800 26px/1 Segoe UI,system-ui,-apple-system,BlinkMacSystemFont,Roboto,Noto Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif;display:grid;position:absolute;box-shadow:0 0 26px #ffbe5acc}#banner{padding:14px 12px calc(14px + env(safe-area-inset-bottom));text-align:center;pointer-events:none;background:#d63048db;font-size:20px;font-weight:700;transition:transform .25s;position:fixed;bottom:0;left:0;right:0;transform:translateY(110%)}#banner.on{transform:none}#toast{opacity:0;pointer-events:none;white-space:nowrap;color:#ffe6a8;background:#1e183cc7;border-radius:99px;padding:8px 22px;font-size:21px;font-weight:700;position:fixed;top:15%;left:50%}#praise{opacity:0;pointer-events:none;white-space:nowrap;color:#ffe9a8;text-shadow:0 3px #8a4410,0 0 24px #ffb43cd9,0 6px 16px #1e0a28b3;font-size:min(10vmin,46px);font-weight:800;position:fixed;top:13%;left:50%}.screen{text-align:center;flex-direction:column;justify-content:center;align-items:center;gap:12px;padding:16px;display:flex;position:fixed;top:0;bottom:0;left:0;right:0}#load{pointer-events:none;justify-content:space-between;padding:5vmin 16px 6vmin;transition:opacity .4s}#load.away{opacity:0}#brand{animation:1.2s cubic-bezier(.2,.9,.25,1) both titleIn}#load h1{background:linear-gradient(#fff,#ffe9c9 55%,#ffc98f);color:#0000;filter:drop-shadow(0 3px #7832468c)drop-shadow(0 8px 26px #3c1446cc);-webkit-background-clip:text;background-clip:text;margin:0;font-size:min(21vmin,124px);font-weight:800;line-height:1.15}#load p{background:#1a143699;border-radius:99px;margin:0;padding:8px 22px;font-size:min(5.4vmin,25px);font-weight:700;animation:.9s 1s both rise}@keyframes titleIn{0%{opacity:0;filter:blur(10px);transform:translateY(-18px)scale(.7)}to{opacity:1;filter:blur();transform:none}}@keyframes rise{0%{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}#menu{background:linear-gradient(#1e183c66,#1e183c0d 45%,#1e183c66)}#over,#pause{background:#1a163ab8}#done{background:radial-gradient(#3c286eb8,#141030db)}.sub{background:#1a1436bd;border-radius:99px;max-width:24em;padding:7px 18px;font-size:18px;font-weight:600;line-height:1.5}.sub.big{color:#ffe6a8;font-size:23px}.go{color:#fff;text-shadow:0 2px 6px #78281499;background:radial-gradient(circle at 34% 28%,#ffe9bd,#ffb45e 45%,#e0673f 100%);border:0;border-radius:50%;width:min(150px,36vmin);height:min(150px,36vmin);margin-top:4px;font-size:34px;font-weight:800;animation:2.2s ease-in-out infinite breath;box-shadow:0 10px 40px #ff96508c,inset 0 -8px 18px #781e1e40}@keyframes breath{50%{transform:scale(1.06)}}.btn{color:#2b2a5e;background:#fff;border:0;border-radius:99px;min-width:190px;padding:13px 26px;font-size:20px;font-weight:700}.btn.alt{color:#fff;background:#fff3}.stat{font-size:18px}.stat b{direction:ltr;font-size:36px;display:block}h2{text-shadow:0 2px 14px #28143c99;margin:0;font-size:34px}.row{flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 22px;display:flex}.row .btn{min-width:0}.cl,.cr{bottom:calc(10px + env(safe-area-inset-bottom));gap:8px;display:flex;position:absolute}.cl{left:12px}.cr{right:12px}.chip{color:#fff;background:#1a1436bd;border:0;border-radius:99px;padding:9px 16px;font-size:15px;font-weight:700}#stats,#map,#settings,#wait{z-index:5;background:#141030f2}#ages{z-index:6;background:#141030f7}.seg button.on{color:#2b2a5e;background:#fff;border-color:#fff}#statsBody{gap:8px;width:min(92%,30em);font-size:15px;display:grid}.lv{text-align:start;background:#ffffff1f;border-radius:16px;padding:9px 14px}.lv b{justify-content:space-between;font-size:18px;display:flex}.lv u{background:#fff3;border-radius:9px;height:10px;margin:6px 0 4px;text-decoration:none;display:block;overflow:hidden}.lv u i{background:linear-gradient(90deg,#ffb45e,#7be495);border-radius:9px;height:100%;display:block}.facts{flex-wrap:wrap;justify-content:center;gap:4px 16px;display:flex}#mapGrid{grid-template-columns:repeat(4,1fr);gap:8px;width:min(96%,640px);display:grid}.vcard{color:#fff;text-shadow:0 1px 5px #000000b3;border:2px solid #ffffff8c;border-radius:16px;flex-direction:column;justify-content:center;align-items:center;gap:3px;height:76px;padding:4px;font-size:15px;font-weight:800;display:flex}.vcard small{color:#ffe08a;letter-spacing:2px;direction:ltr;font-size:15px}.vcard.lock{filter:grayscale(.85)brightness(.5)}.opts{grid-template-columns:1fr 1fr;gap:10px;width:min(94%,520px);display:grid}.opts .btn{min-width:0;padding:12px 10px;font-size:17px}.opts .btn:last-child:nth-child(odd){grid-column:1/3}.stars{color:#ffffff38;direction:ltr;font-size:min(17vmin,68px);line-height:1}.stars b{color:#ffd04a;text-shadow:0 0 24px #ffc83cd9;animation:.5s cubic-bezier(.2,1.4,.4,1) both pop;display:inline-block}.stars b:nth-child(2){animation-delay:.25s}.stars b:nth-child(3){animation-delay:.5s}@keyframes pop{0%{opacity:0;transform:scale(0)rotate(-40deg)}to{opacity:1;transform:none}}.spin{border:5px solid #fff3;border-top-color:#ffd98a;border-radius:50%;width:54px;height:54px;animation:.8s linear infinite turn}@keyframes turn{to{transform:rotate(360deg)}}#explain{color:#2b2a5e;background:#fff;border-radius:20px;max-width:min(92%,30em);padding:12px 20px}.eq{font:800 34px/1.3 Segoe UI,system-ui,-apple-system,BlinkMacSystemFont,Roboto,Noto Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif}.eq em{color:#1f9d55;font-style:normal}.pic{direction:ltr;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 12px;margin:8px 0 4px;font:800 20px/1 Segoe UI,sans-serif;display:flex}.dots{flex-wrap:wrap;gap:4px;max-width:150px;display:inline-flex}.dots b{background:#ff9f43;border-radius:50%;width:11px;height:11px}.dots.c1 b{background:#2e86de}.dots.c2 b{background:#10ac84}.dots.x b{background:0 0;position:relative;box-shadow:inset 0 0 0 2px #c8c8d4}.dots.x b:after{content:"";background:#e55039;height:2px;position:absolute;top:4.5px;left:-2px;right:-2px;transform:rotate(-45deg)}.grid{line-height:0}.grid .dots{flex-wrap:nowrap;max-width:none;margin:2px 0}.why{font-size:16px;font-weight:600}#fps{opacity:.85;pointer-events:none;text-shadow:0 0 3px #000;direction:ltr;font:12px/1.3 monospace;position:fixed;bottom:4px;left:6px}#onb{z-index:10;background:linear-gradient(#17163a00 25%,#17163acc);justify-content:center;align-items:flex-end;padding:18px;display:flex;position:fixed;top:0;bottom:0;left:0;right:0}#onb.solid{background:#141030eb;align-items:center}@media (orientation:landscape){#onb{align-items:center}}.card2{text-align:center;background:linear-gradient(#4e388ef2,#241a48f7);border:2px solid #ffd98a99;border-radius:28px;width:min(440px,100%);padding:24px 20px 16px;box-shadow:0 20px 60px #00000073}.step{flex-direction:column;align-items:center;gap:16px;animation:.4s cubic-bezier(.2,.9,.3,1) both stepIn;display:none}.step.on{display:flex}@keyframes stepIn{0%{opacity:0;transform:translateY(18px)scale(.96)}to{opacity:1;transform:none}}.step h3{color:#ffe9a8;margin:0;font-size:26px}.step p{margin:0;font-size:19px;line-height:1.7}#name{text-align:center;color:#2b2a5e;-webkit-user-select:text;user-select:text;background:#fff;border:0;border-radius:18px;width:min(280px,100%);padding:13px 16px;font-family:inherit;font-size:23px;font-weight:700}.seg{flex-wrap:wrap;justify-content:center;gap:10px;display:flex}.seg button{color:#fff;direction:ltr;background:#ffffff1f;border:2px solid #fff6;border-radius:18px;min-width:82px;padding:15px 16px;font-size:22px;font-weight:700}.seg button:active{color:#2b2a5e;background:#fff}.seg.big button{min-width:128px;padding:20px 22px;font-size:25px}.pips{direction:ltr;justify-content:center;gap:8px;margin-top:16px;display:flex}.pips i{background:#ffffff40;border-radius:50%;width:9px;height:9px}.pips i.on{background:#ffd98a}</style>
+  <script type="module" crossorigin src="./assets/index-CMUe3a29.js"></script>
+</head>
+<body>
+<div id="app">
+<canvas id="c"></canvas>
+<div id="vig"></div>
+<div id="hud" class="hide">
+  <div id="room"></div>
+  <div id="count"><span class="ring"><svg viewBox="0 0 36 36"><circle class="bg" cx="18" cy="18" r="15"/><circle id="streak" cx="18" cy="18" r="15"/></svg><i></i></span><b id="num">25</b><span id="multi"></span></div>
+  <button id="pauseBtn" aria-label="إيقاف مؤقت">❙❙</button>
+</div>
+<div id="big"></div>
+<div id="bubbles"></div>
+<div id="toast"></div>
+<div id="praise"></div>
+<div id="banner"></div>
+
+<div id="load" class="screen">
+  <div id="brand"><h1>نورة</h1></div>
+  <p>لتبسيط الرياضيات وزيادة التركيز</p>
+</div>
+
+<div id="menu" class="screen hide">
+  <div id="hello" class="sub big"></div>
+  <div id="where" class="sub"></div>
+  <div id="turn" class="sub hide">أمسك الهاتف بالعرض ↺</div>
+  <button id="start" class="go">ابدأ</button>
+  <div class="cl"><button id="mapBtn" class="chip">القرى</button><button id="statsBtn" class="chip">مستواي</button></div>
+  <div class="cr"><button id="setBtn" class="chip">الإعدادات</button></div>
+</div>
+
+<div id="pause" class="screen hide">
+  <h2>توقف مؤقت</h2>
+  <button id="resume" class="btn">أكمل</button>
+  <div class="row"><button id="restart" class="btn alt">من آخر نقطة حفظ</button><button id="setBtn2" class="btn alt">الإعدادات</button><button id="menuBtn" class="btn alt">القائمة</button></div>
+</div>
+
+<div id="over" class="screen hide">
+  <h2 id="overTitle">انتهت الكرات</h2>
+  <div id="explain" class="hide"></div>
+  <div class="row">
+    <div class="stat">الغرف<b id="dist">0</b></div>
+    <div class="stat">أفضل محاولة<b id="best">0</b></div>
+    <button id="again" class="btn">حاول من جديد</button>
+    <button id="overMenu" class="btn alt">القائمة</button>
+  </div>
+</div>
+
+<div id="done" class="screen hide">
+  <div id="doneStars" class="stars"></div>
+  <h2 id="doneTitle"></h2>
+  <div id="doneSub" class="sub"></div>
+  <button id="doneGo" class="btn">هيّا إليها</button>
+</div>
+
+<div id="stats" class="screen hide">
+  <h2>مستواي</h2>
+  <div id="statsBody"></div>
+  <button id="statsClose" class="btn">رجوع</button>
+</div>
+
+<div id="map" class="screen hide">
+  <h2>القرى</h2>
+  <div id="mapGrid"></div>
+  <button id="mapClose" class="btn">رجوع</button>
+</div>
+
+<div id="settings" class="screen hide">
+  <h2>الإعدادات</h2>
+  <div class="opts">
+    <button id="soundBtn" class="btn alt"></button>
+    <button id="muteBtn" class="btn alt"></button>
+    <button id="digitsBtn" class="btn alt"></button>
+    <button id="ageBtn" class="btn alt"></button>
+    <button id="who" class="btn alt">تغيير الاسم</button>
+  </div>
+  <button id="setClose" class="btn">رجوع</button>
+</div>
+
+<div id="ages" class="screen hide">
+  <h2>كم عمرك؟</h2>
+  <div class="seg"><button data-setage="0">5–6</button><button data-setage="1">7–8</button><button data-setage="2">9–10</button><button data-setage="3">11+</button></div>
+  <div class="sub">صعوبة اللعبة تعتمد على العمر، وتغييره ينقلك إلى القرية المناسبة له</div>
+  <button id="agesClose" class="btn alt">رجوع</button>
+</div>
+
+<div id="wait" class="screen hide">
+  <div class="spin"></div>
+  <div class="sub">لحظة، نجهّز القرية</div>
+</div>
+<div id="fps"></div>
+<div id="fade"></div>
+</div>
+
+<div id="onb" class="hide">
+  <div class="card2">
+    <div class="step"><h3>أهلًا بك في تطبيق نورة</h3><p>لتبسيط الرياضيات وزيادة التركيز</p><button id="onbHi" class="btn">هيّا نبدأ</button></div>
+    <div class="step"><h3>ما اسمك؟</h3><input id="name" maxlength="14" autocomplete="off" enterkeyhint="done" placeholder="اكتب اسمك"><button id="onbName" class="btn">التالي</button></div>
+    <div class="step"><h3>هل أنت ولد أم بنت؟</h3><div class="seg big"><button data-girl="0">ولد</button><button data-girl="1">بنت</button></div></div>
+    <div class="step"><h3>كم عمرك؟</h3><div class="seg"><button data-age="0">5–6</button><button data-age="1">7–8</button><button data-age="2">9–10</button><button data-age="3">11+</button></div><p class="note">صعوبة اللعبة تعتمد على العمر</p></div>
+    <div class="pips"><i></i><i></i><i></i><i></i></div>
+  </div>
+</div>
+</body>
+</html>
